@@ -1,0 +1,618 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><script>
+// Static stand-in for the claude.ai runtime: serves the baked-in snapshot, refuses writes.
+(() => {
+  const SNAP = {"players": [{"id": "barb-jimmy", "data": {"addedAt": 1795713000016, "name": "Barb/Jimmy", "paid": true}}, {"id": "carol", "data": {"abbr": "AC", "addedAt": 1795713000009, "name": "Carol", "paid": true}}, {"id": "gma-gpa", "data": {"addedAt": 1795713000007, "name": "Gma/Gpa", "paid": true}}, {"id": "holly", "data": {"addedAt": 1795713000008, "name": "Hollie", "paid": true}}, {"id": "jaimi", "data": {"addedAt": 1795713000005, "name": "Jaimi", "paid": false}}, {"id": "jeff", "data": {"addedAt": 1795713000010, "name": "Jeff", "paid": true}}, {"id": "jen", "data": {"addedAt": 1795713000011, "name": "Jen/David", "paid": true}}, {"id": "julia", "data": {"addedAt": 1795713000012, "name": "Julia", "paid": true}}, {"id": "lori-alli", "data": {"addedAt": 1795712956446, "name": "Lori/Alli", "paid": true}}, {"id": "mark-f", "data": {"addedAt": 1795713000015, "name": "Mark F", "paid": true}}, {"id": "mark", "data": {"addedAt": 1795713000002, "name": "Marky Mark", "paid": false}}, {"id": "matthew", "data": {"addedAt": 1795713000004, "name": "Matthew", "paid": true}}, {"id": "megan", "data": {"addedAt": 1795713000013, "name": "Megan", "paid": true}}, {"id": "nate", "data": {"addedAt": 1795713000001, "name": "Nate", "paid": true, "paidSquares": 5}}, {"id": "nicole", "data": {"addedAt": 1795713000014, "name": "Nicole", "paid": true}}, {"id": "riley", "data": {"addedAt": 1795713000003, "name": "Riley", "paid": true}}, {"id": "staci", "data": {"addedAt": 1795713000006, "name": "Staci", "paid": true, "paidSquares": 5}}, {"id": "wyatt", "data": {"addedAt": 1795713000018, "name": "Wyatt", "paid": false}}], "squares": [{"id": "s00", "data": {"at": 1795713000009, "player": "Carol"}}, {"id": "s01", "data": {"at": 1795713000006, "player": "Staci"}}, {"id": "s02", "data": {"at": 1795713000010, "player": "Jeff"}}, {"id": "s03", "data": {"at": 1795713000002, "player": "Marky Mark"}}, {"id": "s04", "data": {"at": 1795713000014, "player": "Nicole"}}, {"id": "s05", "data": {"at": 1795713000005, "player": "Jaimi"}}, {"id": "s06", "data": {"at": 1795713000012, "player": "Julia"}}, {"id": "s07", "data": {"at": 1795713000000, "player": "Lori/Alli"}}, {"id": "s08", "data": {"at": 1795713000013, "player": "Megan"}}, {"id": "s09", "data": {"at": 1795713000007, "player": "Gma/Gpa"}}, {"id": "s10", "data": {"at": 1795713000020, "player": "Lori/Alli"}}, {"id": "s11", "data": {"at": 1795713000003, "player": "Riley"}}, {"id": "s12", "data": {"at": 1795713000011, "player": "Jen/David"}}, {"id": "s13", "data": {"at": 1795713000015, "player": "Mark F"}}, {"id": "s14", "data": {"at": 1795713000001, "player": "Nate"}}, {"id": "s15", "data": {"at": 1795713000008, "player": "Hollie"}}, {"id": "s16", "data": {"at": 1795713000018, "player": "Wyatt"}}, {"id": "s17", "data": {"at": 1795713000006, "player": "Staci"}}, {"id": "s18", "data": {"at": 1795713000027, "player": "Staci"}}, {"id": "s19", "data": {"at": 1795713000004, "player": "Matthew"}}, {"id": "s20", "data": {"at": 1795713000024, "player": "Nate"}}, {"id": "s21", "data": {"at": 1795713000009, "player": "Carol"}}, {"id": "s22", "data": {"at": 1795713000014, "player": "Nicole"}}, {"id": "s23", "data": {"at": 1795713000000, "player": "Lori/Alli"}}, {"id": "s24", "data": {"at": 1795713000012, "player": "Julia"}}, {"id": "s25", "data": {"at": 1795713000025, "player": "Jaimi"}}, {"id": "s26", "data": {"at": 1795713000005, "player": "Jaimi"}}, {"id": "s27", "data": {"at": 1795713000013, "player": "Megan"}}, {"id": "s28", "data": {"at": 1795713000008, "player": "Hollie"}}, {"id": "s29", "data": {"at": 1795713000002, "player": "Marky Mark"}}, {"id": "s30", "data": {"at": 1795713000019, "player": "Riley"}}, {"id": "s31", "data": {"at": 1795713000007, "player": "Gma/Gpa"}}, {"id": "s32", "data": {"at": 1795713000022, "player": "Megan"}}, {"id": "s33", "data": {"at": 1795713000005, "player": "Jaimi"}}, {"id": "s34", "data": {"at": 1795713000018, "player": "Wyatt"}}, {"id": "s35", "data": {"at": 1795713000010, "player": "Jeff"}}, {"id": "s36", "data": {"at": 1795713000001, "player": "Nate"}}, {"id": "s37", "data": {"at": 1795713000015, "player": "Mark F"}}, {"id": "s38", "data": {"at": 1795713000003, "player": "Riley"}}, {"id": "s39", "data": {"at": 1795713000020, "player": "Lori/Alli"}}, {"id": "s40", "data": {"at": 1795713000009, "player": "Carol"}}, {"id": "s41", "data": {"at": 1795713000014, "player": "Nicole"}}, {"id": "s42", "data": {"at": 1795713000004, "player": "Matthew"}}, {"id": "s43", "data": {"at": 1795713000013, "player": "Megan"}}, {"id": "s44", "data": {"at": 1795713000011, "player": "Jen/David"}}, {"id": "s45", "data": {"at": 1795713000002, "player": "Marky Mark"}}, {"id": "s46", "data": {"at": 1795713000007, "player": "Gma/Gpa"}}, {"id": "s47", "data": {"at": 1795713000016, "player": "Barb/Jimmy"}}, {"id": "s48", "data": {"at": 1795713000000, "player": "Lori/Alli"}}, {"id": "s49", "data": {"at": 1795713000012, "player": "Julia"}}, {"id": "s50", "data": {"at": 1795713000008, "player": "Hollie"}}, {"id": "s51", "data": {"at": 1795713000026, "player": "Marky Mark"}}, {"id": "s52", "data": {"at": 1795713000001, "player": "Nate"}}, {"id": "s53", "data": {"at": 1795713000027, "player": "Staci"}}, {"id": "s54", "data": {"at": 1795713000006, "player": "Staci"}}, {"id": "s55", "data": {"at": 1795713000015, "player": "Mark F"}}, {"id": "s56", "data": {"at": 1795713000010, "player": "Jeff"}}, {"id": "s57", "data": {"at": 1795713000003, "player": "Riley"}}, {"id": "s58", "data": {"at": 1795713000018, "player": "Wyatt"}}, {"id": "s59", "data": {"at": 1795713000009, "player": "Carol"}}, {"id": "s60", "data": {"at": 1795713000024, "player": "Nate"}}, {"id": "s61", "data": {"at": 1795713000000, "player": "Lori/Alli"}}, {"id": "s62", "data": {"at": 1795713000013, "player": "Megan"}}, {"id": "s63", "data": {"at": 1795713000011, "player": "Jen/David"}}, {"id": "s64", "data": {"at": 1795713000003, "player": "Riley"}}, {"id": "s65", "data": {"at": 1795713000012, "player": "Julia"}}, {"id": "s66", "data": {"at": 1795713000014, "player": "Nicole"}}, {"id": "s67", "data": {"at": 1795713000004, "player": "Matthew"}}, {"id": "s68", "data": {"at": 1795713000007, "player": "Gma/Gpa"}}, {"id": "s69", "data": {"at": 1795713000025, "player": "Jaimi"}}, {"id": "s70", "data": {"at": 1795713000002, "player": "Marky Mark"}}, {"id": "s71", "data": {"at": 1795713000023, "player": "Carol"}}, {"id": "s72", "data": {"at": 1795713000006, "player": "Staci"}}, {"id": "s73", "data": {"at": 1795713000015, "player": "Mark F"}}, {"id": "s74", "data": {"at": 1795713000005, "player": "Jaimi"}}, {"id": "s75", "data": {"at": 1795713000018, "player": "Wyatt"}}, {"id": "s76", "data": {"at": 1795713000008, "player": "Hollie"}}, {"id": "s77", "data": {"at": 1795713000026, "player": "Marky Mark"}}, {"id": "s78", "data": {"at": 1795713000010, "player": "Jeff"}}, {"id": "s79", "data": {"at": 1795713000001, "player": "Nate"}}, {"id": "s80", "data": {"at": 1795713000011, "player": "Jen/David"}}, {"id": "s81", "data": {"at": 1795713000017, "player": "Barb/Jimmy"}}, {"id": "s82", "data": {"at": 1795713000003, "player": "Riley"}}, {"id": "s83", "data": {"at": 1795713000009, "player": "Carol"}}, {"id": "s84", "data": {"at": 1795713000013, "player": "Megan"}}, {"id": "s85", "data": {"at": 1795713000004, "player": "Matthew"}}, {"id": "s86", "data": {"at": 1795713000012, "player": "Julia"}}, {"id": "s87", "data": {"at": 1795713000007, "player": "Gma/Gpa"}}, {"id": "s88", "data": {"at": 1795713000001, "player": "Nate"}}, {"id": "s89", "data": {"at": 1795713000014, "player": "Nicole"}}, {"id": "s90", "data": {"at": 1795713000004, "player": "Matthew"}}, {"id": "s91", "data": {"at": 1795713000010, "player": "Jeff"}}, {"id": "s92", "data": {"at": 1795713000015, "player": "Mark F"}}, {"id": "s93", "data": {"at": 1795713000006, "player": "Staci"}}, {"id": "s94", "data": {"at": 1795713000008, "player": "Hollie"}}, {"id": "s95", "data": {"at": 1795713000018, "player": "Wyatt"}}, {"id": "s96", "data": {"at": 1795713000002, "player": "Marky Mark"}}, {"id": "s97", "data": {"at": 1795713000027, "player": "Staci"}}, {"id": "s98", "data": {"at": 1795713000011, "player": "Jen/David"}}, {"id": "s99", "data": {"at": 1795713000005, "player": "Jaimi"}}], "game": [{"id": "board", "data": {"cols": [9, 5, 3, 7, 0, 1, 2, 4, 6, 8], "drawnAt": 1795714994413, "rows": [9, 4, 0, 6, 5, 7, 8, 1, 3, 2], "scores": {}, "side": "Cowboys", "top": "Eagles"}}]};
+  const no = () => Promise.reject({ code: "not_granted", message: "read-only copy" });
+  const snapDoc = (d) => ({ id: d.id, exists: true, data: () => d.data, metadata: { fromCache: false, hasPendingWrites: false } });
+  const docRef = (path) => {
+    const [coll, id] = path.split("/");
+    const hit = (SNAP[coll] || []).find(d => d.id === id);
+    return { id, path, get: async () => hit ? snapDoc(hit) : { id, exists: false, data: () => undefined, metadata: { fromCache: false } },
+      set: no, update: no, delete: no, acquire: async () => ({ acquired: false }),
+      onSnapshot(next) { setTimeout(() => next(hit ? snapDoc(hit) : { id, exists: false, data: () => undefined, metadata: { fromCache: false } }), 0); return () => {}; } };
+  };
+  const db = {
+    doc: docRef,
+    collection: (path) => ({ path, doc: (id) => docRef(path + "/" + id), add: no,
+      onSnapshot(next) { const docs = (SNAP[path] || []).map(snapDoc); setTimeout(() => next({ docs, size: docs.length, empty: !docs.length, docChanges: () => [], metadata: { fromCache: false, hasPendingWrites: false } }), 0); return () => {}; } }),
+  };
+  const user = { canEdit: async () => false, isOwner: async () => false };
+  window.claude = { use: async (n) => n === "db" ? db : n === "user" ? user : null };
+  addEventListener("DOMContentLoaded", () => {
+    const p = document.createElement("p");
+    p.className = "msg"; p.style.textAlign = "center"; p.style.fontSize = "12px";
+    p.textContent = "Board updated Nov 26, 12:48 PM ET · refresh for the latest";
+    document.querySelector("main").append(p);
+  });
+})();
+</script>
+<title>Thanksgiving 2026 Squares</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column (phone first) — header, payout strip, glowing 10×10 board, then your squares + roster. */
+:root {
+  --slate: #62768E; --jordy: #91C0EF; --sunset: #F7C97F; --pumpkin: #E87425; --seal: #571801;
+  --bg: #EAF3FC; --surface: #FFFFFF; --surface-2: #F4F8FD; --fg: #2A1206; --muted: #5A6B80;
+  --line: #C9DCF0; --cell: #FFFFFF; --cell-empty: #F6FAFE; --mine: var(--pumpkin); --mine-fg: #FFFFFF;
+  --head: var(--seal); --head-fg: var(--sunset); --glow-a: rgba(232,116,37,.35); --glow-b: rgba(145,192,239,.55);
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1E0C04; --surface: #2B1309; --surface-2: #351A0E; --fg: #FBEBD2; --muted: #B9A28C;
+  --line: #4A2615; --cell: #3A1C0E; --cell-empty: #2F160A; --mine: var(--pumpkin); --mine-fg: #FFFFFF;
+  --head: #62768E; --head-fg: #FFFFFF; --glow-a: rgba(232,116,37,.30); --glow-b: rgba(145,192,239,.22);
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1E0C04; --surface: #2B1309; --surface-2: #351A0E; --fg: #FBEBD2; --muted: #B9A28C;
+  --line: #4A2615; --cell: #3A1C0E; --cell-empty: #2F160A; --mine: var(--pumpkin); --mine-fg: #FFFFFF;
+  --head: #62768E; --head-fg: #FFFFFF; --glow-a: rgba(232,116,37,.30); --glow-b: rgba(145,192,239,.22);
+  color-scheme: dark }
+
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); overflow-x: hidden; }
+.glows { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.glows i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(60px); opacity: .9; }
+.glows i:nth-child(1) { background: radial-gradient(circle, var(--glow-a), transparent 60%); top: -30vmax; left: -25vmax; animation: drift1 22s ease-in-out infinite alternate; }
+.glows i:nth-child(2) { background: radial-gradient(circle, var(--glow-b), transparent 60%); bottom: -35vmax; right: -30vmax; animation: drift2 28s ease-in-out infinite alternate; }
+.glows i:nth-child(3) { background: radial-gradient(circle, rgba(247,201,127,.22), transparent 60%); top: 30%; left: 40%; width: 45vmax; height: 45vmax; animation: drift3 18s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(18vw, 22vh) scale(1.1); } }
+@keyframes drift2 { to { transform: translate(-20vw, -18vh) scale(.95); } }
+@keyframes drift3 { to { transform: translate(-30vw, 10vh) scale(1.2); } }
+
+.wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px; display: grid; gap: 18px; }
+
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 8vw, 44px); line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+h1 span { color: var(--pumpkin); }
+h2 { font-size: 19px; font-weight: 800; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--slate); }
+:root[data-theme="dark"] .eyebrow { color: var(--jordy); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .eyebrow { color: var(--jordy); } }
+.matchup { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 500; color: var(--muted); }
+.matchup b { color: var(--fg); }
+.dot { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+
+/* glowing edge — a light that travels around the border */
+.glow-edge { position: relative; border-radius: 18px; isolation: isolate; }
+.glow-edge::before, .glow-edge::after { content: ""; position: absolute; inset: -2px; border-radius: 20px; z-index: -1;
+  background: conic-gradient(from var(--a), transparent 0 55%, var(--sunset) 68%, var(--pumpkin) 75%, transparent 82%, transparent 88%, var(--jordy) 95%, transparent);
+  animation: spin 7s linear infinite; }
+.glow-edge::after { filter: blur(14px); opacity: .7; }
+.glow-edge.slow::before, .glow-edge.slow::after { animation-duration: 11s; animation-direction: reverse; }
+@keyframes spin { to { --a: 360deg; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+.glow-edge > .panel { border-color: transparent; }
+
+.pay { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pay div { background: var(--surface-2); border-radius: 12px; padding: 10px 6px; text-align: center; }
+.pay small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+.pay strong { font-family: var(--display); font-size: 22px; font-variant-numeric: tabular-nums; }
+.pay .final { background: var(--pumpkin); color: #fff; }
+.pay .final small { color: #FFE9D3; }
+.potline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+.progress { display: grid; gap: 6px; }
+.bar { height: 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--sunset), var(--pumpkin)); border-radius: 99px; transition: width .5s ease; box-shadow: 0 0 12px var(--pumpkin); }
+.progress-row { display: flex; justify-content: space-between; font-weight: 700; font-variant-numeric: tabular-nums; gap: 8px; }
+.progress-row span:last-child { color: var(--muted); font-weight: 500; text-align: right; }
+
+/* board */
+.board { padding: 10px; }
+.top-team { text-align: center; font-family: var(--display); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; padding: 0 0 6px 24px; color: var(--pumpkin); }
+.board-body { display: grid; grid-template-columns: 20px 1fr; gap: 4px; }
+.side-team { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-family: var(--display); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; color: var(--slate); }
+:root[data-theme="dark"] .side-team { color: var(--jordy); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .side-team { color: var(--jordy); } }
+.grid-scroll { min-width: 0; }
+.grid { display: grid; grid-template-columns: minmax(0, .5fr) repeat(10, minmax(0, 1fr)); gap: 2px; }
+.cell.head:not(.rowhead) { aspect-ratio: 2 / 1; }
+.cell.rowhead, .cell.corner { aspect-ratio: auto; align-self: stretch; }
+.cell.taken { font-size: 12px; line-height: 1.05; padding: 1px; text-align: center; letter-spacing: -.01em; overflow-wrap: normal; word-break: normal; }
+@media (max-width: 480px) { .grid { gap: 1.5px; } .board { padding: 10px 6px; } .board-body { grid-template-columns: 14px 1fr; gap: 3px; } .top-team { padding-left: 17px; } .cell.head { font-size: 12px; } }
+.cell { aspect-ratio: 1; min-width: 0; border-radius: 5px; border: 0; padding: 0; display: grid; place-items: center;
+  font: 700 clamp(9px, 2.6vw, 13px)/1 var(--body); background: var(--cell); color: var(--fg); position: relative; overflow: hidden; }
+button.cell { cursor: pointer; }
+button.cell:focus-visible { outline: 2px solid var(--pumpkin); outline-offset: 1px; z-index: 2; }
+.cell.empty { background: var(--cell-empty); border: 1px dashed var(--line); color: var(--muted); font-weight: 500; }
+.cell.empty::after { content: "+"; opacity: .45; font-size: 1.2em; }
+.cell.locked.empty::after { content: ""; }
+.cell.taken { color: #fff; }
+.cell.mine { box-shadow: inset 0 0 0 2px #FFFFFF, 0 0 0 2px var(--pumpkin), 0 0 12px 2px rgba(232,116,37,.7); z-index: 1; }
+.cell.head { background: var(--head); color: var(--head-fg); font-family: var(--display); font-size: clamp(12px, 3.6vw, 17px); font-weight: 800; }
+.cell.corner { background: transparent; color: var(--muted); font-size: 10px; }
+.cell.winner { outline: 2px solid var(--sunset); z-index: 1; animation: pulse 2.2s ease-in-out infinite; }
+.cell .q { position: absolute; top: 1px; right: 2px; font-size: 7px; font-weight: 800; color: var(--sunset); }
+.cell.mine .q { color: #fff; }
+.cell.hl { box-shadow: inset 0 0 0 2px var(--jordy); }
+@keyframes pulse { 50% { box-shadow: 0 0 16px 3px rgba(247,201,127,.85); } }
+.cell.pop { animation: pop .35s ease; }
+@keyframes pop { 40% { transform: scale(1.25); } }
+.board-note { margin: 10px 2px 0; font-size: 13px; color: var(--muted); text-align: center; }
+
+/* gate */
+.gate { display: grid; gap: 14px; }
+label { font-weight: 700; font-size: 14px; }
+select, input[type=text], input[type=number] { width: 100%; font: 500 16px var(--body); color: var(--fg); background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+select:focus-visible, input:focus-visible, .btn:focus-visible { outline: 2px solid var(--pumpkin); outline-offset: 2px; }
+.btn { font: 700 16px var(--body); border: 0; border-radius: 12px; padding: 13px 18px; background: var(--pumpkin); color: #fff; cursor: pointer; box-shadow: 0 6px 20px rgba(232,116,37,.35); }
+.btn:disabled { opacity: .5; cursor: default; box-shadow: none; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); box-shadow: none; padding: 8px 12px; font-size: 14px; }
+.btn.danger { background: #A3300B; box-shadow: none; }
+.field { display: grid; gap: 6px; }
+.msg { font-size: 14px; color: var(--muted); margin: 0; }
+.err { color: #C2410C; font-weight: 600; }
+
+.me-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.me-bar .who { font-weight: 700; }
+.me-bar .who span { color: var(--pumpkin); }
+.stats { display: flex; gap: 18px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.stats div { display: grid; }
+.stats small { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+.stats strong { font-family: var(--display); font-size: 22px; }
+
+.roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 6px; margin-top: 10px; }
+.roster div { display: flex; align-items: center; gap: 8px; min-width: 0; background: var(--surface-2); border-radius: 10px; padding: 6px 8px; font-size: 14px; }
+.roster b { flex: none; min-width: 30px; text-align: center; font-size: 11px; background: var(--head); color: var(--head-fg); border-radius: 6px; padding: 3px 4px; }
+.roster span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.roster em { font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
+.paid-tag { flex: none; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; padding: 2px 6px; border-radius: 99px; background: #2F7D4A; color: #fff; }
+.paid-tag.due { background: transparent; color: var(--pumpkin); border: 1px solid var(--pumpkin); }
+.chip .pay-toggle { font-size: 11px; font-weight: 800; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; color: var(--muted); }
+.chip .pay-toggle.on { background: #2F7D4A; border-color: #2F7D4A; color: #fff; }
+
+.winners { display: grid; gap: 8px; margin-top: 10px; }
+.winners div { display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 10px; background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+.winners .p { font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.winners .n { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.winners .s { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.winners .amt { font-family: var(--display); font-weight: 800; color: var(--pumpkin); }
+
+details.admin summary { cursor: pointer; font-weight: 700; }
+.admin-grid { display: grid; gap: 14px; margin-top: 12px; }
+.score-row { display: grid; grid-template-columns: 70px 1fr 1fr auto; gap: 8px; align-items: end; }
+.score-row input { padding: 9px 10px; }
+.score-row small { font-size: 11px; color: var(--muted); display: block; }
+.row-inline { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.row-inline input { flex: 1; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px; padding: 4px 6px 4px 12px; font-size: 14px; }
+.chip button { border: 0; background: transparent; color: var(--muted); font-size: 16px; cursor: pointer; padding: 0 4px; }
+
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0;
+  background: var(--seal); color: var(--sunset); padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 20; transition: .25s; max-width: calc(100% - 32px); text-align: center; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .glows i, .glow-edge::before, .glow-edge::after, .cell.winner, .cell.pop { animation: none !important; }
+}
+@media (max-width: 380px) { .score-row { grid-template-columns: 56px 1fr 1fr; } .score-row .btn { grid-column: 1 / -1; } }
+</style>
+
+<div class="glows" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<main class="wrap">
+  <header style="display:grid;gap:8px">
+    <div class="eyebrow">Thanksgiving Day · Thu Nov 26, 2026</div>
+    <h1>Turkey Day <span>Squares</span></h1>
+    <div class="matchup"><b>Eagles</b> vs <b>Cowboys</b><i class="dot"></i>3:00 kickoff<i class="dot"></i>$5 a square</div>
+  </header>
+
+  <div class="glow-edge slow"><section class="panel">
+    <div class="pay">
+      <div><small>Q1</small><strong>$100</strong></div>
+      <div><small>Half</small><strong>$100</strong></div>
+      <div><small>Q3</small><strong>$100</strong></div>
+      <div class="final"><small>Final</small><strong>$200</strong></div>
+    </div>
+    <div class="potline"><span>100 squares × $5 = $500 pot</span><span>Last digit of each team's score wins</span></div>
+  </section></div>
+
+  <!-- gate -->
+  <section class="panel gate" id="gate">
+    <h2>Who's playing?</h2>
+    <div class="field">
+      <label for="who">Pick your name</label>
+      <select id="who"><option value="">Loading names…</option></select>
+    </div>
+    <div class="field" id="newWrap" hidden>
+      <label for="newName">Your name</label>
+      <input type="text" id="newName" maxlength="24" placeholder="e.g. Aunt Linda" autocomplete="name">
+    </div>
+    <button class="btn" id="enter" disabled>Enter the board</button>
+    <p class="msg" id="gateMsg"></p>
+  </section>
+
+  <!-- app -->
+  <div id="app" hidden style="display:grid;gap:18px">
+    <section class="panel">
+      <div class="me-bar">
+        <div class="who">Playing as <span id="meName"></span></div>
+        <button class="btn ghost" id="switch">Switch name</button>
+      </div>
+      <div class="stats" style="margin-top:10px">
+        <div><small>Your squares</small><strong id="myCount">0</strong></div>
+        <div><small>You owe</small><strong id="myOwe">$0</strong></div>
+        <div><small>Open</small><strong id="openCount">100</strong></div>
+      </div>
+    </section>
+
+    <section class="progress">
+      <div class="progress-row"><span id="fillLabel">0 / 100 claimed</span><span id="fillNote">Numbers drop when the board fills</span></div>
+      <div class="bar"><i id="fillBar"></i></div>
+    </section>
+
+    <div class="glow-edge"><section class="panel board">
+      <div class="top-team" id="topTeam">Team ?</div>
+      <div class="board-body">
+        <div class="side-team" id="sideTeam">Team ?</div>
+        <div class="grid-scroll"><div class="grid" id="grid" role="grid" aria-label="Squares board"></div></div>
+      </div>
+      <p class="board-note" id="boardNote">Tap an open square to claim it. Tap yours again to give it back.</p>
+    </section></div>
+
+    <section class="panel" id="winPanel" hidden>
+      <h2>Winners</h2>
+      <div class="winners" id="winners"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Who's in</h2>
+      <div class="roster" id="roster"></div>
+      <p class="msg" id="rosterEmpty">Nobody has a square yet.</p>
+    </section>
+
+    <section class="panel" id="adminPanel" hidden>
+      <details class="admin">
+        <summary>Commissioner tools</summary>
+        <div class="admin-grid">
+          <div class="field">
+            <label>Scores (end of each period)</label>
+            <div id="scoreRows" style="display:grid;gap:8px"></div>
+          </div>
+          <div class="field">
+            <label for="addName">Add a name to the list</label>
+            <div class="row-inline"><input type="text" id="addName" maxlength="24" placeholder="Name"><button class="btn ghost" id="addBtn">Add</button></div>
+            <div class="chips" id="nameChips"></div>
+          </div>
+          <div class="field">
+            <label>Reset</label>
+            <div class="row-inline">
+              <button class="btn ghost" id="resetBtn">Clear board &amp; numbers</button>
+              <button class="btn danger" id="resetConfirm" hidden>Yes, wipe all 100 squares</button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const PERIODS = [
+    { k: "q1", label: "Q1", amt: 100 },
+    { k: "q2", label: "Half", amt: 100 },
+    { k: "q3", label: "Q3", amt: 100 },
+    { k: "final", label: "Final", amt: 200 },
+  ];
+  const TEAMS = ["Eagles", "Cowboys"];
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
+  };
+
+  let db = null, isAdmin = false;
+  const players = new Map();   // id -> name
+  const paid = new Set();      // names marked paid
+  const colors = new Map();    // name -> color, in the order people joined
+  // Square colors: the autumn-sky palette plus blues, blush pinks, butter yellows and mauves. [fill, text]
+  const SWATCHES = [
+    ["#62768E", "#FFFFFF"], ["#E87425", "#FFFFFF"], ["#91C0EF", "#2A1206"], ["#9E7088", "#FFFFFF"],
+    ["#F6DF8F", "#571801"], ["#571801", "#F7C97F"], ["#F2B8C6", "#571801"], ["#4F7CAC", "#FFFFFF"],
+    ["#F7C97F", "#571801"], ["#7A4E6A", "#FFFFFF"], ["#BFD7EA", "#2A1206"], ["#B5501C", "#FFFFFF"],
+    ["#D98BA3", "#3A1020"], ["#34495E", "#FFFFFF"], ["#FBEFC4", "#571801"], ["#B89AB5", "#2A1206"],
+    ["#6F9BD1", "#1C2B3F"], ["#C97B6B", "#FFFFFF"], ["#D9A845", "#3A2205"], ["#5C3A55", "#FFFFFF"],
+  ];
+  const colorFor = (n) => (colors.get(n) || SWATCHES[0])[0];
+  const fgFor = (n) => (colors.get(n) || SWATCHES[0])[1];
+  const paidSq = new Map();    // name -> number of squares paid for, when only some are paid
+  const countFor = (n) => { let k = 0; squares.forEach(p => { if (p === n) k++; }); return k; };
+  const owedFor = (n, k = countFor(n)) => paidSq.has(n) ? Math.max(0, k - paidSq.get(n)) * 5 : paid.has(n) ? 0 : k * 5;
+  const abbrs = new Map();     // name -> custom abbreviation, when one is set
+  const abbrFor = (n) => abbrs.get(n) || initials(n);
+  const squares = new Map();   // index 0..99 -> player name
+  let board = {};              // game/board doc
+  let me = store.get("tg27-me");
+  let resetArmed = false;
+  let drawing = false;
+
+  const toastEl = $("toast"); let toastT;
+  function toast(t) { toastEl.textContent = t; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("show"), 2200); }
+
+  const slug = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "p";
+  const cleanName = (s) => String(s || "").replace(/\s+/g, " ").trim().slice(0, 24);
+  function initials(name) {
+    const w = name.split(/[\s\/&+]+/).filter(Boolean);
+    if (w.length === 1) return w[0].slice(0, 3);
+    return (w[0][0] + w[w.length - 1][0] + (w.length > 2 ? w[1][0] : "")).toUpperCase().slice(0, 3);
+  }
+  const locked = () => Array.isArray(board.rows) && board.rows.length === 10;
+
+  // ---------- gate ----------
+  function renderSelect() {
+    const sel = $("who"); const prev = sel.value || me || "";
+    sel.textContent = "";
+    const o0 = new Option(players.size ? "Choose your name…" : "No names yet — add yours below", ""); sel.add(o0);
+    [...players.values()].sort((a, b) => a.localeCompare(b)).forEach(n => sel.add(new Option(n, n)));
+    if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+    onSelect();
+  }
+  function onSelect() {
+    const v = $("who").value;
+    $("newWrap").hidden = v !== "__new";
+    $("enter").disabled = !db || !(v && (v !== "__new" || cleanName($("newName").value)));
+  }
+  $("who").addEventListener("change", onSelect);
+  $("newName").addEventListener("input", onSelect);
+  $("enter").addEventListener("click", async () => {
+    let v = $("who").value;
+    if (v === "__new") {
+      v = cleanName($("newName").value); if (!v) return;
+      const existing = [...players.values()].find(n => n.toLowerCase() === v.toLowerCase());
+      if (existing) v = existing;
+      else {
+        $("enter").disabled = true;
+        try { await db.doc("players/" + slug(v)).set({ name: v, addedAt: Date.now() }); }
+        catch (e) { $("gateMsg").textContent = "Couldn't add your name: " + (e?.message || "try again"); onSelect(); return; }
+      }
+    }
+    me = v; store.set("tg27-me", v); showApp();
+  });
+  $("switch").addEventListener("click", () => { me = null; store.set("tg27-me", null); $("app").hidden = true; $("gate").hidden = false; renderSelect(); });
+
+  function showApp() {
+    $("gate").hidden = true; $("app").hidden = false; $("app").style.display = "grid";
+    $("meName").textContent = me; render();
+  }
+
+  // ---------- board ----------
+  function winnersByIndex() {
+    const out = new Map(); const sc = board.scores || {};
+    if (!locked()) return out;
+    for (const p of PERIODS) {
+      const s = sc[p.k]; if (!s || s.Eagles == null || s.Cowboys == null) continue;
+      const topScore = s[board.top], sideScore = s[board.side];
+      const c = board.cols.indexOf(topScore % 10), r = board.rows.indexOf(sideScore % 10);
+      if (c < 0 || r < 0) continue;
+      const i = r * 10 + c;
+      out.set(i, (out.get(i) || []).concat(p));
+    }
+    return out;
+  }
+
+  function render() {
+    const grid = $("grid"); grid.textContent = "";
+    const L = locked(); const wins = winnersByIndex();
+    const filled = squares.size;
+    // header row
+    const corner = document.createElement("div"); corner.className = "cell corner"; corner.textContent = L ? "" : "";
+    grid.append(corner);
+    for (let c = 0; c < 10; c++) { const h = document.createElement("div"); h.className = "cell head"; h.textContent = L ? board.cols[c] : "?"; grid.append(h); }
+    for (let r = 0; r < 10; r++) {
+      const h = document.createElement("div"); h.className = "cell head rowhead"; h.textContent = L ? board.rows[r] : "?"; grid.append(h);
+      for (let c = 0; c < 10; c++) {
+        const i = r * 10 + c; const who = squares.get(i);
+        const b = document.createElement("button"); b.type = "button"; b.dataset.i = i;
+        b.className = "cell" + (who ? " taken" : " empty") + (who && who === me ? " mine" : "") + (L ? " locked" : "");
+        if (who) { b.dataset.name = who; b.textContent = who.replace(/\//g, "/​"); b.style.background = colorFor(who); b.style.color = fgFor(who); }
+        b.setAttribute("aria-label", (who ? who : "Open square") + (L ? `, ${board.top} ${board.cols[c]}, ${board.side} ${board.rows[r]}` : ""));
+        const w = wins.get(i);
+        if (w) { b.classList.add("winner"); const q = document.createElement("span"); q.className = "q"; q.textContent = w.map(p => p.label).join("·"); b.append(q); }
+        grid.append(b);
+      }
+    }
+    fitNames();
+    $("topTeam").textContent = L ? board.top : "Team ?";
+    $("sideTeam").textContent = L ? board.side : "Team ?";
+    $("boardNote").textContent = L
+      ? `Numbers are drawn. Find your ${board.top} digit across the top and ${board.side} digit down the side.`
+      : "Tap an open square to claim it. Tap yours again to give it back.";
+
+    $("fillLabel").textContent = `${filled} / 100 claimed`;
+    $("fillNote").textContent = L ? "Board locked · numbers drawn" : filled === 100 ? "Drawing numbers…" : `${100 - filled} left before numbers drop`;
+    $("fillBar").style.width = filled + "%";
+
+    let mine = 0; const counts = new Map();
+    squares.forEach(n => { counts.set(n, (counts.get(n) || 0) + 1); if (n === me) mine++; });
+    $("myCount").textContent = mine; $("myOwe").textContent = mine && owedFor(me, mine) === 0 ? "Paid" : "$" + owedFor(me, mine); $("openCount").textContent = 100 - filled;
+
+    const roster = $("roster"); roster.textContent = "";
+    [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).forEach(([n, k]) => {
+      const d = document.createElement("div"); const bi = document.createElement("b"); bi.textContent = abbrFor(n); bi.style.background = colorFor(n); bi.style.color = fgFor(n);
+      const s = document.createElement("span"); s.textContent = n; const e = document.createElement("em"); e.textContent = `${k} · $${k * 5}`;
+      const owe = owedFor(n, k); const t = document.createElement("i"); t.className = "paid-tag" + (owe ? " due" : "");
+      t.textContent = !owe ? "Paid" : owe < k * 5 ? `Owes $${owe}` : "Due";
+      d.append(bi, s, e, t); roster.append(d);
+    });
+    $("rosterEmpty").hidden = counts.size > 0;
+
+    // winners panel
+    const wl = $("winners"); wl.textContent = ""; let any = false;
+    if (L) for (const p of PERIODS) {
+      const s = (board.scores || {})[p.k]; const d = document.createElement("div");
+      const pl = document.createElement("span"); pl.className = "p"; pl.textContent = `${p.label} · $${p.amt}`;
+      const n = document.createElement("span"); n.className = "n";
+      const a = document.createElement("span"); a.className = "s";
+      if (s && s.Eagles != null && s.Cowboys != null) {
+        any = true;
+        const c = board.cols.indexOf(s[board.top] % 10), r = board.rows.indexOf(s[board.side] % 10);
+        n.textContent = squares.get(r * 10 + c) || "Open square";
+        a.textContent = `PHI ${s.Eagles} – DAL ${s.Cowboys}`;
+      } else { n.textContent = "—"; n.style.color = "var(--muted)"; a.textContent = "TBD"; }
+      d.append(pl, n, a); wl.append(d);
+    }
+    $("winPanel").hidden = !L;
+    renderAdmin();
+  }
+
+  $("grid").addEventListener("click", async (ev) => {
+    const b = ev.target.closest("button.cell"); if (!b || !db || !me) return;
+    const i = +b.dataset.i; const who = squares.get(i);
+    if (locked()) {
+      // tap-to-highlight row/column for a locked board
+      toast(who ? `${who} · ${board.top} ${board.cols[i % 10]} / ${board.side} ${board.rows[Math.floor(i / 10)]}` : "Open square");
+      return;
+    }
+    if (who && who !== me) { toast(`Taken by ${who}`); return; }
+    const ref = db.doc("squares/s" + String(i).padStart(2, "0"));
+    try {
+      if (who === me) { await ref.delete(); toast("Square released"); return; }
+      const lease = await ref.acquire({ holder: me + ":" + Math.random().toString(36).slice(2), ttlMs: 3000 });
+      if (!lease.acquired) { toast("Someone's grabbing that one — try another"); return; }
+      const cur = await ref.get();
+      if (cur.exists && cur.data()?.player) { toast(`Taken by ${cur.data().player}`); return; }
+      await ref.set({ player: me, at: Date.now() });
+      b.classList.add("pop");
+    } catch (e) { toast(e?.code === "quota_exceeded" ? "The board's storage is full" : "Couldn't save that — try again"); }
+  });
+
+  // Shrink each name until its longest word fits inside its square.
+  function fitNames() {
+    requestAnimationFrame(() => {
+      const over = (el) => el.scrollWidth > el.clientWidth + 0.5 || el.scrollHeight > el.clientHeight + 0.5;
+      const shrink = (el, min) => { let fs = 12; el.style.fontSize = fs + "px"; while (fs > min && over(el)) { fs -= 0.5; el.style.fontSize = fs + "px"; } return !over(el); };
+      document.querySelectorAll("#grid .cell.taken").forEach(el => {
+        const q = el.querySelector(".q"); const name = el.dataset.name || "";
+        const setText = (t) => { el.textContent = t; if (q) el.append(q); };
+        setText(name.replace(/\//g, "/​")); el.style.letterSpacing = ""; el.style.padding = "";
+        if (shrink(el, 9)) return;
+        el.style.letterSpacing = "-.06em"; el.style.padding = "0";
+        if (shrink(el, 9)) return;
+        // Too long for one line: split long words in the middle with a hyphen and use two lines.
+        setText(name.replace(/\//g, "/​").replace(/[^\s\/​]{6,}/g, w => w.slice(0, Math.ceil(w.length / 2)) + "-​" + w.slice(Math.ceil(w.length / 2))));
+        shrink(el, 7);
+      });
+    });
+  }
+  let fitT; addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(fitNames, 120); });
+
+  // When the grid fills, one viewer draws the numbers and the team sides.
+  function shuffle() { const a = [0,1,2,3,4,5,6,7,8,9]; for (let i = 9; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  async function maybeDraw() {
+    if (drawing || locked() || squares.size < 100 || !db) return;
+    drawing = true;
+    try {
+      const ref = db.doc("game/board");
+      const lease = await ref.acquire({ holder: "draw:" + Math.random().toString(36).slice(2), ttlMs: 5000 });
+      if (!lease.acquired) return;
+      const cur = await ref.get(); const data = cur.exists ? { ...cur.data() } : {};
+      if (Array.isArray(data.rows) && data.rows.length === 10) return;
+      const flip = Math.random() < .5;
+      await ref.set({ ...data, rows: shuffle(), cols: shuffle(), top: flip ? TEAMS[0] : TEAMS[1], side: flip ? TEAMS[1] : TEAMS[0], drawnAt: Date.now(), scores: data.scores || {} });
+      toast("Board's full — numbers are in!");
+    } catch {} finally { drawing = false; }
+  }
+
+  // ---------- commissioner ----------
+  function renderAdmin() {
+    $("adminPanel").hidden = !isAdmin; if (!isAdmin) return;
+    const rows = $("scoreRows");
+    if (!rows.childElementCount) {
+      for (const p of PERIODS) {
+        const d = document.createElement("div"); d.className = "score-row";
+        d.innerHTML = `<strong>${p.label}</strong>
+          <label><small>Eagles</small><input type="number" min="0" inputmode="numeric" id="sc-${p.k}-E"></label>
+          <label><small>Cowboys</small><input type="number" min="0" inputmode="numeric" id="sc-${p.k}-C"></label>
+          <button class="btn ghost" data-save="${p.k}">Save</button>`;
+        rows.append(d);
+      }
+    }
+    for (const p of PERIODS) {
+      const s = (board.scores || {})[p.k] || {};
+      const e = $(`sc-${p.k}-E`), c = $(`sc-${p.k}-C`);
+      if (document.activeElement !== e) e.value = s.Eagles ?? "";
+      if (document.activeElement !== c) c.value = s.Cowboys ?? "";
+    }
+    const chips = $("nameChips"); chips.textContent = "";
+    [...players.entries()].sort((a, b) => a[1].localeCompare(b[1])).forEach(([id, n]) => {
+      const c = document.createElement("span"); c.className = "chip"; c.append(n);
+      const pt = document.createElement("button"); pt.type = "button"; const full = owedFor(n) === 0; pt.className = "pay-toggle" + (full ? " on" : ""); pt.textContent = full ? "Paid" : "Unpaid"; pt.dataset.pay = id;
+      pt.setAttribute("aria-label", (full ? "Mark unpaid: " : "Mark paid: ") + n); c.append(pt);
+      const x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Remove " + n); x.dataset.rm = id;
+      c.append(x); chips.append(c);
+    });
+  }
+  $("scoreRows").addEventListener("click", async (ev) => {
+    const k = ev.target.dataset?.save; if (!k) return;
+    const E = $(`sc-${k}-E`).value, C = $(`sc-${k}-C`).value;
+    const ref = db.doc("game/board");
+    try {
+      const cur = await ref.get(); const data = cur.exists ? { ...cur.data() } : {};
+      const scores = { ...(data.scores || {}) };
+      if (E === "" || C === "") delete scores[k]; else scores[k] = { Eagles: Math.max(0, parseInt(E, 10) || 0), Cowboys: Math.max(0, parseInt(C, 10) || 0) };
+      await ref.set({ ...data, scores });
+      toast("Score saved");
+    } catch { toast("Couldn't save the score"); }
+  });
+  $("addBtn").addEventListener("click", async () => {
+    const n = cleanName($("addName").value); if (!n) return;
+    try { await db.doc("players/" + slug(n)).set({ name: n, addedAt: Date.now() }); $("addName").value = ""; toast(n + " added"); }
+    catch { toast("Couldn't add that name"); }
+  });
+  $("nameChips").addEventListener("click", async (ev) => {
+    const pid = ev.target.dataset?.pay;
+    if (pid) { const n = players.get(pid); try { await db.doc("players/" + pid).update({ paid: owedFor(n) !== 0, paidSquares: null }); } catch { toast("Couldn't update payment"); } return; }
+    const id = ev.target.dataset?.rm; if (!id) return;
+    try { await db.doc("players/" + id).delete(); } catch { toast("Couldn't remove that name"); }
+  });
+  $("resetBtn").addEventListener("click", () => { resetArmed = !resetArmed; $("resetConfirm").hidden = !resetArmed; $("resetBtn").textContent = resetArmed ? "Cancel" : "Clear board & numbers"; });
+  $("resetConfirm").addEventListener("click", async () => {
+    $("resetConfirm").disabled = true;
+    try {
+      for (const i of [...squares.keys()]) await db.doc("squares/s" + String(i).padStart(2, "0")).delete();
+      await db.doc("game/board").delete();
+      toast("Board cleared");
+    } catch { toast("Reset didn't finish — try again"); }
+    $("resetConfirm").disabled = false; resetArmed = false; $("resetConfirm").hidden = true; $("resetBtn").textContent = "Clear board & numbers";
+  });
+
+  // ---------- boot ----------
+  renderSelect(); render();
+  (async () => {
+    const [d, user] = await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("user")]);
+    db = d;
+    if (!db) { $("who").textContent = ""; $("who").add(new Option("Sign in to claude.ai to join", "")); $("gateMsg").textContent = "The shared board needs you to be signed in to claude.ai with access to this page."; return; }
+    try { isAdmin = !!(await user?.canEdit()); } catch {}
+    const loadTimer = setTimeout(() => { $("gateMsg").textContent = "Still connecting to the board…"; }, 10000);
+    let gotPlayers = false;
+    db.collection("players").onSnapshot((snap) => {
+      players.clear(); paid.clear(); paidSq.clear(); colors.clear(); abbrs.clear(); const order = [];
+      snap.docs.forEach(doc => { const n = cleanName(doc.data()?.name); if (n) { players.set(doc.id, n); const ab = cleanName(doc.data()?.abbr).slice(0, 4); if (ab) abbrs.set(n, ab); const ps = doc.data()?.paidSquares; if (typeof ps === "number") paidSq.set(n, ps); order.push([n, +doc.data()?.addedAt || 0]); if (doc.data()?.paid === true) paid.add(n); } });
+      order.sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]));
+      order.forEach(([n], i) => colors.set(n, SWATCHES[i % SWATCHES.length]));
+      if (!snap.metadata.fromCache) { clearTimeout(loadTimer); $("gateMsg").textContent = ""; }
+      gotPlayers = true;
+      if ($("app").hidden) renderSelect(); else render();
+    }, () => { clearTimeout(loadTimer); $("gateMsg").textContent = "Couldn't load names. Reopen the page to try again."; });
+    db.collection("squares").onSnapshot((snap) => {
+      squares.clear();
+      snap.docs.forEach(doc => { const m = /^s(\d\d)$/.exec(doc.id); const p = cleanName(doc.data()?.player); if (m && p) squares.set(+m[1], p); });
+      render(); maybeDraw();
+    }, () => toast("Lost connection to the board"));
+    db.doc("game/board").onSnapshot((snap) => { board = snap.exists ? snap.data() || {} : {}; render(); maybeDraw(); }, () => {});
+    if (me) showApp();
+  })();
+})();
+</script>
+</body></html>
